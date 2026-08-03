@@ -1,167 +1,115 @@
-import { BtnOutline, BtnPrimary, IconBox, pageHeroTitleClass } from './ui';
-import { cn } from '../../lib/cn';
-import { ArrowIcon } from './icons';
+import { BtnGhost, BtnSage, CanopyMotif, IconTile } from './harmonizeUi';
+import { ArrowIcon, CoffeeIcon, SunIcon, UsersIcon, WifiIcon } from './icons';
 
 const badges = [
-  {
-    title: 'Soluções Personalizadas',
-    desc: 'Sob medida para cada negócio',
-    icon: (
-      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-    ),
-  },
-  {
-    title: 'Tecnologia Escalável',
-    desc: 'Cresce com o seu negócio',
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 8v4l3 3" />
-      </>
-    ),
-  },
-  {
-    title: 'Suporte Contínuo',
-    desc: 'Acompanhamento dedicado',
-    icon: <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />,
-  },
+  { title: 'Wi-Fi de 500 Mbps', desc: 'Fibra dedicada, sem quedas', icon: <WifiIcon /> },
+  { title: 'Café especial à vontade', desc: 'Torra local, sempre fresco', icon: <CoffeeIcon /> },
+  { title: 'Comunidade de verdade', desc: '180+ pessoas conectadas', icon: <UsersIcon /> },
 ];
 
 export const Hero = () => (
-  <section
-    id="inicio"
-    className="relative grid min-h-screen grid-cols-2 items-center gap-20 overflow-hidden page-px pt-40 pb-[100px]"
-  >
-    <div
-      className="pointer-events-none absolute -top-[200px] -left-[200px] h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle,rgba(184,92,56,0.1)_0%,transparent_70%)]"
-      aria-hidden
-    />
-    <div
-      className="pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(184,92,56,0.05)_0%,transparent_70%)]"
-      aria-hidden
-    />
+  <section className="relative overflow-hidden pt-[150px] pb-24 page-px lg:pt-[190px] lg:pb-32">
+    <CanopyMotif className="-top-24 -left-40 h-[520px] w-[520px] opacity-70" />
+    <CanopyMotif className="-right-32 bottom-0 h-[420px] w-[420px] opacity-50" muted />
 
-    <div className="relative z-10">
-      <div className="animate-fade-up mb-7 inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.14em] text-vesk-orange uppercase before:block before:h-px before:w-8 before:bg-vesk-orange before:content-['']">
-        Software Premium
-      </div>
-      <h1 className={cn('animate-fade-up mb-7 [animation-delay:80ms]', pageHeroTitleClass)}>
-        Tecnologia que <em className="text-vesk-orange not-italic">transforma</em> negócios.
-      </h1>
-      <p className="animate-fade-up mb-11 max-w-[440px] text-[17px] leading-[1.75] font-light text-vesk-mid [animation-delay:160ms]">
-        Desenvolvemos soluções digitais completas para impulsionar empresas, otimizar processos e gerar
-        resultados reais com tecnologia de ponta.
-      </p>
-      <div className="animate-fade-up flex flex-wrap items-center gap-4 [animation-delay:240ms]">
-        <BtnPrimary href="#contato">
-          Solicitar orçamento
-          <ArrowIcon />
-        </BtnPrimary>
-        <BtnOutline href="/servicos">Conhecer soluções</BtnOutline>
-      </div>
-      <div className="animate-fade-up mt-[52px] flex gap-7 border-t border-vesk-border pt-10 [animation-delay:320ms]">
-        {badges.map((badge) => (
-          <div key={badge.title} className="flex items-center gap-2.5">
-            <IconBox size="md">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                {badge.icon}
-              </svg>
-            </IconBox>
-            <div>
-              <strong className="block text-[13px] font-medium text-vesk-surface">{badge.title}</strong>
-              <p className="text-xs leading-snug text-vesk-muted">{badge.desc}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div className="relative z-10 animate-fade-up [animation-delay:300ms] [animation-duration:0.8s]">
-      <div className="overflow-hidden rounded-2xl border border-vesk-border bg-vesk-dark-2 shadow-[0_40px_80px_rgba(0,0,0,0.5)]">
-        <div className="flex items-center gap-3 border-b border-vesk-border px-5 py-4">
-          <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#28c941]" />
-          </div>
-          <span className="font-body text-xs tracking-wide text-vesk-muted">VESK Dashboard — Analytics</span>
+    <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div>
+        <div className="animate-fade-up mb-6 inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] text-sage-700 uppercase before:block before:h-px before:w-7 before:bg-sage-700 before:content-['']">
+          Coworking em Curitiba
         </div>
-        <div className="p-6">
-          <div className="mb-5 grid grid-cols-3 gap-3">
-            <div className="rounded-[10px] border border-vesk-border bg-vesk-dark-3 p-3.5">
-              <div className="mb-1.5 text-[10px] tracking-[0.08em] text-vesk-muted uppercase">Receita</div>
-              <div className="font-display text-[22px] font-bold text-vesk-orange">R$84k</div>
-              <div className="mt-1 text-[10px] text-green-400">↑ 18% este mês</div>
-            </div>
-            <div className="rounded-[10px] border border-vesk-border bg-vesk-dark-3 p-3.5">
-              <div className="mb-1.5 text-[10px] tracking-[0.08em] text-vesk-muted uppercase">Clientes</div>
-              <div className="font-display text-[22px] font-bold text-vesk-surface">30+</div>
-              <div className="mt-1 text-[10px] text-blue-400">↑ 6 novos</div>
-            </div>
-            <div className="rounded-[10px] border border-vesk-border bg-vesk-dark-3 p-3.5">
-              <div className="mb-1.5 text-[10px] tracking-[0.08em] text-vesk-muted uppercase">Projetos</div>
-              <div className="font-display text-[22px] font-bold text-vesk-surface">50+</div>
-              <div className="mt-1 text-[10px] text-green-400">Entregues</div>
-            </div>
-          </div>
-          <div className="relative h-[120px] [&_svg]:h-full [&_svg]:w-full">
-            <svg viewBox="0 0 380 120" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#b85c38" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#b85c38" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M0,90 C30,85 60,75 90,65 C120,55 150,40 180,35 C210,30 240,38 270,28 C300,18 330,15 380,10 L380,120 L0,120 Z"
-                fill="url(#g1)"
-              />
-              <path
-                d="M0,90 C30,85 60,75 90,65 C120,55 150,40 180,35 C210,30 240,38 270,28 C300,18 330,15 380,10"
-                fill="none"
-                stroke="#b85c38"
-                strokeWidth="2"
-              />
-              <circle cx="270" cy="28" r="4" fill="#b85c38" />
-              <circle cx="380" cy="10" r="4" fill="#b85c38" />
-            </svg>
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <div className="flex items-center gap-3 rounded-[10px] border border-vesk-border bg-vesk-dark-3 p-3.5">
-              <IconBox size="sm">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                </svg>
-              </IconBox>
+
+        <h1 className="animate-fade-up mb-7 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[1.05] font-medium tracking-[-0.02em] text-ink [animation-delay:80ms]">
+          Um espaço para <em className="font-normal text-sage-700 italic">harmonizar</em> trabalho, pessoas e propósito.
+        </h1>
+
+        <p className="animate-fade-up mb-10 max-w-[440px] text-[17px] leading-[1.75] font-light text-stone [animation-delay:160ms]">
+          Estações compartilhadas, salas privativas e uma comunidade real — cercados por luz natural e muito
+          verde, no coração de Curitiba, a cidade mais arborizada do Brasil.
+        </p>
+
+        <div className="animate-fade-up flex flex-wrap items-center gap-4 [animation-delay:240ms]">
+          <BtnSage href="#contato">
+            Agendar visita
+            <ArrowIcon />
+          </BtnSage>
+          <BtnGhost href="#planos">Ver planos</BtnGhost>
+        </div>
+
+        <div className="animate-fade-up mt-14 grid grid-cols-1 gap-6 border-t border-ink/8 pt-9 sm:grid-cols-3 [animation-delay:320ms]">
+          {badges.map((badge) => (
+            <div key={badge.title} className="flex items-start gap-3">
+              <IconTile size="sm">{badge.icon}</IconTile>
               <div>
-                <div className="text-[11px] text-vesk-muted">Performance</div>
-                <div className="text-[15px] font-medium text-vesk-surface">98% Uptime</div>
+                <strong className="block text-[13px] font-semibold text-ink">{badge.title}</strong>
+                <p className="mt-0.5 text-xs leading-snug text-stone-light">{badge.desc}</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-[10px] border border-vesk-border bg-vesk-dark-3 p-3.5">
-              <IconBox size="sm">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-                </svg>
-              </IconBox>
-              <div>
-                <div className="text-[11px] text-vesk-muted">Satisfação</div>
-                <div className="text-[15px] font-medium text-vesk-surface">5★ Avaliação</div>
+          ))}
+        </div>
+      </div>
+
+      <div className="animate-fade-up relative [animation-delay:280ms] [animation-duration:0.9s]">
+        <div className="overflow-hidden rounded-[28px] border border-ink/8 bg-cream shadow-[0_50px_90px_-30px_rgba(44,54,39,0.35)]">
+          <div className="flex items-center justify-between border-b border-ink/8 px-6 py-4">
+            <span className="font-display text-[14px] font-medium text-ink">harmonizeoser · agora</span>
+            <span className="flex items-center gap-1.5 text-[11px] font-medium text-sage-700">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-pulse-soft rounded-full bg-sage" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sage-700" />
+              </span>
+              aberto até 20h
+            </span>
+          </div>
+
+          <div className="p-6">
+            <div className="mb-5 flex items-center justify-between">
+              <span className="text-[11px] font-medium tracking-[0.1em] text-stone-light uppercase">
+                Estações livres agora
+              </span>
+              <span className="font-display text-[15px] font-semibold text-ink">8 / 12</span>
+            </div>
+            <div className="mb-6 h-2 w-full overflow-hidden rounded-full bg-sage-dim">
+              <div className="h-full w-2/3 rounded-full bg-sage-700" />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between rounded-2xl border border-ink/8 bg-sand px-4 py-3.5">
+                <div>
+                  <strong className="block text-[13.5px] font-medium text-ink">Sala Brisa</strong>
+                  <span className="text-xs text-stone-light">Sala de atendimento · 2 lugares</span>
+                </div>
+                <span className="rounded-full bg-sage-dim px-3 py-1 text-[11px] font-semibold text-sage-700">
+                  livre agora
+                </span>
+              </div>
+              <div className="flex items-center justify-between rounded-2xl border border-ink/8 bg-sand px-4 py-3.5">
+                <div>
+                  <strong className="block text-[13.5px] font-medium text-ink">Sala Cachoeira</strong>
+                  <span className="text-xs text-stone-light">Sala de atendimento · 4 lugares</span>
+                </div>
+                <span className="rounded-full bg-mist-light px-3 py-1 text-[11px] font-medium text-stone">
+                  até 15h
+                </span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="absolute -bottom-5 -left-[30px] flex items-center gap-3 rounded-xl border border-vesk-border-warm bg-vesk-dark-2 px-5 py-3.5 shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
-        <div className="font-display flex h-9 w-9 items-center justify-center rounded-full border-2 border-vesk-orange bg-vesk-orange-dim text-[13px] font-bold text-vesk-orange">
-          VK
+
+        <div className="absolute -bottom-7 -left-6 flex items-center gap-3 rounded-2xl border border-ink/8 bg-cream px-5 py-4 shadow-[0_24px_50px_-20px_rgba(44,54,39,0.35)] sm:-left-10">
+          <IconTile size="md" className="bg-sage-700 text-cream">
+            <SunIcon />
+          </IconTile>
+          <div className="text-xs">
+            <strong className="block font-display text-[15px] font-medium text-ink">100% luz natural</strong>
+            <span className="text-stone-light">em todos os ambientes</span>
+          </div>
         </div>
-        <div className="text-xs">
-          <strong className="block font-medium text-vesk-surface">Novo projeto entregue</strong>
-          <span className="text-vesk-muted">TechStore — há 2 horas</span>
+
+        <div className="absolute -top-6 -right-4 rounded-2xl border border-ink/8 bg-cream px-4 py-3 text-center shadow-[0_20px_40px_-18px_rgba(44,54,39,0.3)]">
+          <strong className="block font-display text-[17px] font-semibold text-ink">4.9 ★</strong>
+          <span className="text-[10px] text-stone-light">avaliação dos membros</span>
         </div>
       </div>
     </div>
   </section>
 );
-

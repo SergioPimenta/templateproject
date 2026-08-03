@@ -1,54 +1,47 @@
-import { ArrowIcon } from './icons';
-import { BtnPrimary, SectionLabel, SectionTitle } from './ui';
+import { CanopyMotif, Eyebrow, Heading, Lead, Reveal } from './harmonizeUi';
+import { LeafIcon, SunIcon, UsersIcon } from './icons';
 
-const stats = [
-  { value: '50', suffix: '+', label: 'Projetos entregues' },
-  { value: '30', suffix: '+', label: 'Clientes atendidos' },
-  { value: '98', suffix: '%', label: 'Satisfação dos clientes', small: true },
-  { value: '5', suffix: '+', label: 'Produtos próprios' },
-];
-
-const features = [
-  'Equipe especializada com foco em resultado e qualidade técnica comprovada',
-  'Metodologia ágil com entregas contínuas e comunicação transparente',
-  'Suporte dedicado e relacionamento de longo prazo com cada cliente',
+const values = [
+  { icon: <SunIcon />, title: 'Equilíbrio', desc: 'Ambientes pensados para render mais sem esgotar você.' },
+  { icon: <UsersIcon />, title: 'Comunidade', desc: 'Pessoas de áreas diferentes, trocando ideia de verdade.' },
+  { icon: <LeafIcon />, title: 'Natureza', desc: 'Luz natural e a Curitiba mais verde do dia a dia.' },
 ];
 
 export const About = () => (
-  <section id="sobre" className="bg-vesk-black page-px py-[120px]">
-    <div className="grid grid-cols-2 items-center gap-[100px]">
-      <div className="mt-12 grid grid-cols-2 gap-6">
-        {stats.map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-vesk-border bg-vesk-dark-2 px-6 py-7">
-            <div
-              className={`font-display mb-2 leading-none font-extrabold text-vesk-surface ${stat.small ? 'text-4xl' : 'text-[44px]'}`}
-            >
-              {stat.value}
-              <span className="text-vesk-orange">{stat.suffix}</span>
+  <section id="sobre" className="relative overflow-hidden bg-sage-900 page-px py-24 text-cream lg:py-32">
+    <CanopyMotif className="-top-20 -right-20 h-[420px] w-[420px] opacity-30" muted />
+
+    <div className="relative z-10 mx-auto grid max-w-[1320px] items-start gap-16 lg:grid-cols-[1fr_1fr]">
+      <Reveal>
+        <Eyebrow tone="cream">Sobre o harmonizeoser</Eyebrow>
+        <Heading tone="cream">
+          Nascemos na cidade mais arborizada do Brasil — e isso mudou nosso jeito de trabalhar.
+        </Heading>
+        <Lead tone="cream" className="mt-6 max-w-none">
+          Curitiba tem mais de 50 parques e bosques e uma relação com o verde que poucas cidades têm.
+          Trouxemos isso para dentro do coworking: menos estímulo, mais foco, e uma comunidade que se
+          apoia — não só compartilha uma mesa.
+        </Lead>
+        <Lead tone="cream" className="mt-4 max-w-none">
+          O harmonizeoser existe para provar que produtividade e bem-estar não competem entre si. Eles se
+          complementam, quando o espaço é desenhado para isso.
+        </Lead>
+      </Reveal>
+
+      <div className="grid gap-5">
+        {values.map((value, i) => (
+          <Reveal key={value.title} delay={i * 110}>
+            <div className="flex items-start gap-4 rounded-2xl border border-cream/12 bg-cream/[0.04] p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cream/10 text-sage-light [&_svg]:h-5 [&_svg]:w-5">
+                {value.icon}
+              </span>
+              <div>
+                <h3 className="font-display text-[17px] font-medium text-cream">{value.title}</h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-cream/60">{value.desc}</p>
+              </div>
             </div>
-            <div className="text-[13px] text-vesk-muted">{stat.label}</div>
-          </div>
+          </Reveal>
         ))}
-      </div>
-      <div>
-        <SectionLabel>Sobre a VESK</SectionLabel>
-        <SectionTitle>Tecnologia, pessoas e propósito</SectionTitle>
-        <p className="mb-4 text-base leading-[1.8] font-light text-vesk-mid">
-          A VESK nasceu para transformar ideias em soluções digitais inteligentes. Unimos tecnologia,
-          criatividade e estratégia para entregar software que impulsiona negócios e melhora vidas.
-        </p>
-        <div className="mt-9 flex flex-col gap-4">
-          {features.map((text) => (
-            <div key={text} className="flex items-start gap-3.5">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-vesk-orange" />
-              <p className="text-sm text-vesk-mid">{text}</p>
-            </div>
-          ))}
-        </div>
-        <BtnPrimary href="/sobre" className="mt-9">
-          Conheça nossa história
-          <ArrowIcon />
-        </BtnPrimary>
       </div>
     </div>
   </section>

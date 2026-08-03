@@ -20,10 +20,33 @@
   --color-vesk-border: rgb(212 195 179 / 0.1);
   --color-vesk-border-warm: rgb(184 92 56 / 0.28);
 
-  --font-display: "Syne", sans-serif;
-  --font-body: "DM Sans", sans-serif;
+  /* harmonizeoser — paleta extraída do logo (verde-sálvia, entretela, tinta quente) */
+  --color-sage: #839877;
+  --color-sage-light: #a3b699;
+  --color-sage-dim: rgb(131 152 119 / 0.12);
+  --color-sage-600: #6c8365;
+  --color-sage-700: #566b4f;
+  --color-sage-900: #2c3627;
+  --color-mist: #d8d8da;
+  --color-mist-light: #ececE6;
+  --color-sand: #f7f4ec;
+  --color-sand-deep: #efe9db;
+  --color-cream: #fffdf7;
+  --color-ink: #262a22;
+  --color-stone: #6c6f62;
+  --color-stone-light: rgb(108 111 98 / 0.6);
+  --color-hairline: rgb(38 42 34 / 0.1);
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Manrope", sans-serif;
 
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float-a: float-a 9s ease-in-out infinite;
+  --animate-float-b: float-b 11s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-sway: sway 2.6s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
 }
 
 @keyframes fade-up {
@@ -37,8 +60,72 @@
   }
 }
 
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-16px, 20px) rotate(4deg);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(18px, -16px) rotate(-3deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.6);
+  }
+}
+
 @utility page-px {
   padding-inline: clamp(2rem, 6vw, 5rem);
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @layer base {
@@ -57,5 +144,16 @@
   *::before,
   *::after {
     box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

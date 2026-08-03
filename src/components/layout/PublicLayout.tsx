@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Footer } from '../home/Footer';
 import { Nav } from '../home/Nav';
+import { WhatsAppButton } from '../home/WhatsAppButton';
 import { useVeskBodyTheme } from '../../hooks/useVeskBodyTheme';
 
 export const PublicLayout = ({ children }: { children: ReactNode }) => {
@@ -11,6 +12,7 @@ export const PublicLayout = ({ children }: { children: ReactNode }) => {
       <Nav />
       {children}
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 };
